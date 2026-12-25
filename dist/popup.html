@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job Auto Applier</title><link rel="stylesheet" href="ui.css"></head>
+<body class="popup">
+<header class="hero">
+  <div class="brand"><span class="logo">✓</span><div><h1>Job Auto Applier</h1><small>Review-first autofill · local only</small></div></div>
+  <div class="meter"><div class="meter-row"><span>Profile completion</span><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div></div>
+</header>
+<main>
+  <section class="card" id="status">
+    <div class="row"><span class="muted">Current website</span><b id="host">—</b></div>
+    <div class="row"><span class="muted">Application form</span><b id="detected" class="pill">Checking…</b></div>
+    <div class="row"><span class="muted">Documents</span><b id="docs" class="note" style="margin:0"></b></div>
+    <p id="frames" class="note hidden"></p>
+  </section>
+
+  <section id="setup" class="card warn hidden"><b>Set up your profile once.</b><p class="note">Add your details and resume, then autofill works on any job site.</p><button class="btn primary" id="btnSetup">Create profile</button></section>
+
+  <section id="actions" class="stack">
+    <button class="btn primary" id="btnFill">Autofill Application</button>
+    <div class="grid2"><button class="btn" id="btnAnalyze">Analyze Form</button><button class="btn" id="btnProfile">Review Profile</button></div>
+  </section>
+
+  <section class="card hidden" id="progress"><ol class="steps"><li id="s1">Analyze fields…</li><li id="s2">Map fields…</li><li id="s3">Fill high-confidence fields…</li><li id="s4">Review uncertain fields…</li></ol></section>
+
+  <section class="card hidden" id="preview">
+    <h2>Application Analysis</h2>
+    <div class="kv"><span>Fields detected</span><b id="pDetected">0</b></div>
+    <div class="kv"><span class="dot g"></span><span>High confidence</span><b id="pHigh">0</b></div>
+    <div class="kv"><span class="dot a"></span><span>Needs review</span><b id="pReview">0</b></div>
+    <div class="kv"><span class="dot s"></span><span>Unknown</span><b id="pUnknown">0</b></div>
+    <button class="btn primary" id="btnConfirm">Fill fields</button>
+  </section>
+
+  <section class="card hidden" id="results">
+    <div class="res"><span class="ok">✓ <b id="rFilled">0</b> fields filled</span><span class="warn">⚠ <b id="rReview">0</b> need review</span><span class="muted">○ <b id="rUnknown">0</b> not recognized</span></div>
+    <ul class="list" id="list"></ul>
+    <p class="note">Nothing was submitted. Review highlighted fields on the page, then submit yourself.</p>
+  </section>
+
+  <section class="card hidden" id="job">
+    <h2>Job</h2><div class="jt" id="jTitle"></div><div class="muted" id="jCompany"></div>
+    <div class="chips" id="jSkills"></div>
+    <div id="jMatch" class="hidden"><div class="meter-row"><span>Job match</span><b id="jScore"></b></div><div class="bar"><i id="jBar"></i></div><p class="note" id="jDetail"></p></div>
+    <button class="btn" id="btnCover">Draft cover letter (AI)</button>
+    <div id="coverBox" class="hidden"><textarea id="coverText" rows="7"></textarea><div class="grid2"><button class="btn" id="btnCopy">Copy</button><button class="btn" id="btnSaveCover">Save as template</button></div><p class="note">Draft only — review and edit before using. Never inserted automatically.</p></div>
+  </section>
+  <p id="error" class="note err hidden"></p>
+</main>
+<footer><a href="#" id="btnSettings">Settings &amp; dashboard</a><a href="#" id="btnClear">Clear highlights</a></footer>
+<script src="popup.js"></script>
+</body></html>

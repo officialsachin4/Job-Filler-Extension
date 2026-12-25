@@ -1,0 +1,7 @@
+<!doctype html><html><body><div id="step"></div><button id="next" type="button">Next</button>
+<script>
+// Simulates a multi-step AJAX form: step 2 fields appear after clicking Next.
+const step=document.getElementById('step');
+step.innerHTML='<label for="e">Email Address</label><input id="e" name="emailAddress"><label for="p">Mobile</label><input id="p" aria-label="Contact phone" type="tel"><label for="c">Contact email</label><input id="c" aria-label="Contact email">';
+document.getElementById('next').onclick=()=>{step.innerHTML='<label for="x">Total years of experience</label><input id="x"><label for="y">Notice period</label><input id="y"><label for="z">Desired remuneration</label><input id="z">'};
+</script></body></html>
